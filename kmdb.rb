@@ -90,68 +90,179 @@ Agent.destroy_all
 #Insert data into the database that reflects the sample data shown above.
 # Do not use hard-coded foreign key IDs.
 # TODO!
-# ----- Studios -----
-warner_bros = Studio.create(name: "Warner Bros.")
+# ===== Studios =====
+warner_bros = Studio.new
+warner_bros["name"] = "Warner Bros."
+warner_bros.save
 
-# ----- Agents -----
-ari_emanuel = Agent.create(name: "Ari Emanuel")
+# ===== Agents =====
+ari_emanuel = Agent.new
+ari_emanuel["name"] = "Ari Emanuel"
+ari_emanuel.save
 
-# ----- Actors -----
-christian_bale = Actor.create(name: "Christian Bale", agent: ari_emanuel)
-michael_caine  = Actor.create(name: "Michael Caine")
-liam_neeson    = Actor.create(name: "Liam Neeson")
-katie_holmes   = Actor.create(name: "Katie Holmes")
-gary_oldman    = Actor.create(name: "Gary Oldman")
-heath_ledger   = Actor.create(name: "Heath Ledger")
-aaron_eckhart  = Actor.create(name: "Aaron Eckhart")
-maggie_g       = Actor.create(name: "Maggie Gyllenhaal")
-tom_hardy      = Actor.create(name: "Tom Hardy")
-joseph_gl      = Actor.create(name: "Joseph Gordon-Levitt")
-anne_hathaway  = Actor.create(name: "Anne Hathaway")
+# ===== Actors =====
+christian_bale = Actor.new
+christian_bale["name"] = "Christian Bale"
+christian_bale["agent_id"] = ari_emanuel["id"]
+christian_bale.save
 
-# ----- Movies -----
-batman_begins = Movie.create(
-  title: "Batman Begins",
-  year_released: 2005,
-  rated: "PG-13",
-  studio: warner_bros
-)
+michael_caine = Actor.new
+michael_caine["name"] = "Michael Caine"
+michael_caine.save
 
-dark_knight = Movie.create(
-  title: "The Dark Knight",
-  year_released: 2008,
-  rated: "PG-13",
-  studio: warner_bros
-)
+liam_neeson = Actor.new
+liam_neeson["name"] = "Liam Neeson"
+liam_neeson.save
 
-dark_knight_rises = Movie.create(
-  title: "The Dark Knight Rises",
-  year_released: 2012,
-  rated: "PG-13",
-  studio: warner_bros
-)
+katie_holmes = Actor.new
+katie_holmes["name"] = "Katie Holmes"
+katie_holmes.save
+
+gary_oldman = Actor.new
+gary_oldman["name"] = "Gary Oldman"
+gary_oldman.save
+
+heath_ledger = Actor.new
+heath_ledger["name"] = "Heath Ledger"
+heath_ledger.save
+
+aaron_eckhart = Actor.new
+aaron_eckhart["name"] = "Aaron Eckhart"
+aaron_eckhart.save
+
+maggie_g = Actor.new
+maggie_g["name"] = "Maggie Gyllenhaal"
+maggie_g.save
+
+tom_hardy = Actor.new
+tom_hardy["name"] = "Tom Hardy"
+tom_hardy.save
+
+joseph_gl = Actor.new
+joseph_gl["name"] = "Joseph Gordon-Levitt"
+joseph_gl.save
+
+anne_hathaway = Actor.new
+anne_hathaway["name"] = "Anne Hathaway"
+anne_hathaway.save
+
+
+# ===== Movies =====
+batman_begins = Movie.new
+batman_begins["title"] = "Batman Begins"
+batman_begins["year_released"] = 2005
+batman_begins["rated"] = "PG-13"
+batman_begins["studio_id"] = warner_bros["id"]
+batman_begins.save
+
+dark_knight = Movie.new
+dark_knight["title"] = "The Dark Knight"
+dark_knight["year_released"] = 2008
+dark_knight["rated"] = "PG-13"
+dark_knight["studio_id"] = warner_bros["id"]
+dark_knight.save
+
+dark_knight_rises = Movie.new
+dark_knight_rises["title"] = "The Dark Knight Rises"
+dark_knight_rises["year_released"] = 2012
+dark_knight_rises["rated"] = "PG-13"
+dark_knight_rises["studio_id"] = warner_bros["id"]
+dark_knight_rises.save
 
 # ----- Roles -----
 # Batman Begins
-Role.create(movie: batman_begins, actor: christian_bale, character_name: "Bruce Wayne")
-Role.create(movie: batman_begins, actor: michael_caine,  character_name: "Alfred")
-Role.create(movie: batman_begins, actor: liam_neeson,    character_name: "Ra's Al Ghul")
-Role.create(movie: batman_begins, actor: katie_holmes,   character_name: "Rachel Dawes")
-Role.create(movie: batman_begins, actor: gary_oldman,    character_name: "Commissioner Gordon")
+# Batman Begins
+role = Role.new
+role["movie_id"] = batman_begins["id"]
+role["actor_id"] = christian_bale["id"]
+role["character_name"] = "Bruce Wayne"
+role.save
+
+role = Role.new
+role["movie_id"] = batman_begins["id"]
+role["actor_id"] = michael_caine["id"]
+role["character_name"] = "Alfred"
+role.save
+
+role = Role.new
+role["movie_id"] = batman_begins["id"]
+role["actor_id"] = liam_neeson["id"]
+role["character_name"] = "Ra's Al Ghul"
+role.save
+
+role = Role.new
+role["movie_id"] = batman_begins["id"]
+role["actor_id"] = katie_holmes["id"]
+role["character_name"] = "Rachel Dawes"
+role.save
+
+role = Role.new
+role["movie_id"] = batman_begins["id"]
+role["actor_id"] = gary_oldman["id"]
+role["character_name"] = "Commissioner Gordon"
+role.save
 
 # The Dark Knight
-Role.create(movie: dark_knight, actor: christian_bale, character_name: "Bruce Wayne")
-Role.create(movie: dark_knight, actor: heath_ledger,   character_name: "Joker")
-Role.create(movie: dark_knight, actor: aaron_eckhart,  character_name: "Harvey Dent")
-Role.create(movie: dark_knight, actor: michael_caine,  character_name: "Alfred")
-Role.create(movie: dark_knight, actor: maggie_g,       character_name: "Rachel Dawes")
+role = Role.new
+role["movie_id"] = dark_knight["id"]
+role["actor_id"] = christian_bale["id"]
+role["character_name"] = "Bruce Wayne"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight["id"]
+role["actor_id"] = heath_ledger["id"]
+role["character_name"] = "Joker"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight["id"]
+role["actor_id"] = aaron_eckhart["id"]
+role["character_name"] = "Harvey Dent"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight["id"]
+role["actor_id"] = michael_caine["id"]
+role["character_name"] = "Alfred"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight["id"]
+role["actor_id"] = maggie_g["id"]
+role["character_name"] = "Rachel Dawes"
+role.save
 
 # The Dark Knight Rises
-Role.create(movie: dark_knight_rises, actor: christian_bale, character_name: "Bruce Wayne")
-Role.create(movie: dark_knight_rises, actor: gary_oldman,    character_name: "Commissioner Gordon")
-Role.create(movie: dark_knight_rises, actor: tom_hardy,      character_name: "Bane")
-Role.create(movie: dark_knight_rises, actor: joseph_gl,      character_name: "John Blake")
-Role.create(movie: dark_knight_rises, actor: anne_hathaway,  character_name: "Selina Kyle")
+role = Role.new
+role["movie_id"] = dark_knight_rises["id"]
+role["actor_id"] = christian_bale["id"]
+role["character_name"] = "Bruce Wayne"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight_rises["id"]
+role["actor_id"] = gary_oldman["id"]
+role["character_name"] = "Commissioner Gordon"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight_rises["id"]
+role["actor_id"] = tom_hardy["id"]
+role["character_name"] = "Bane"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight_rises["id"]
+role["actor_id"] = joseph_gl["id"]
+role["character_name"] = "John Blake"
+role.save
+
+role = Role.new
+role["movie_id"] = dark_knight_rises["id"]
+role["actor_id"] = anne_hathaway["id"]
+role["character_name"] = "Selina Kyle"
+role.save
 
 # Prints a header for the movies output
 puts "Movies"
@@ -160,8 +271,10 @@ puts ""
 
 # Query the movies data and loop through the results to display the movies output.
 # TODO!
-Movie.all.each do |movie|
-  puts "#{movie.title.ljust(23)}#{movie.year_released.to_s.ljust(15)}#{movie.rated.ljust(7)}#{movie.studio.name}"
+movies = Movie.all
+for movie in movies
+  studio = Studio.find_by({"id" => movie["studio_id"]})
+  puts "#{movie["title"].ljust(23)}#{movie["year_released"].to_s.ljust(15)}#{movie["rated"].ljust(7)}#{studio["name"]}"
 end
 
 
@@ -174,9 +287,11 @@ puts ""
 
 # Query the cast data and loop through the results to display the cast output for each movie.
 # TODO!
-Movie.all.each do |movie|
-  movie.roles.each do |role|
-    puts "#{movie.title.ljust(23)}#{role.actor.name.ljust(22)}#{role.character_name}"
+for movie in movies
+  roles = Role.where({"movie_id" => movie["id"]})
+  for role in roles
+    actor = Actor.find_by({"id" => role["actor_id"]})
+    puts "#{movie["title"].ljust(23)}#{actor["name"].ljust(22)}#{role["character_name"]}"
   end
 end
 
@@ -188,6 +303,8 @@ puts ""
 
 # Query the actor data and loop through the results to display the agent's list of represented actors output.
 # TODO!
-ari_emanuel.actors.each do |actor|
-  puts actor.name
+agent = Agent.find_by({"name" => "Ari Emanuel"})
+actors = Actor.where({"agent_id" => agent["id"]})
+for actor in actors
+  puts actor["name"]
 end
